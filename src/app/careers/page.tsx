@@ -63,7 +63,7 @@ export default async function CareersPage() {
       orderBy: { createdAt: "desc" },
     });
   } catch (error) {
-    console.error("Database connection fallback on CareersPage:", error);
+    console.warn("Database connection fallback on CareersPage:", error instanceof Error ? error.message : String(error));
   }
 
   const finalOpenings = openings && openings.length > 0 ? openings : defaultOpenings;

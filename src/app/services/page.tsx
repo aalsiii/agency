@@ -133,7 +133,7 @@ export default async function ServicesPage() {
       orderBy: { order: "asc" },
     });
   } catch (error) {
-    console.error("Database connection fallback on ServicesPage:", error);
+    console.warn("Database connection fallback on ServicesPage:", error instanceof Error ? error.message : String(error));
   }
 
   const finalServices = dbServices && dbServices.length > 0 ? dbServices : defaultServices;

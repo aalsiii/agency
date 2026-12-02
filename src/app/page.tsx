@@ -24,7 +24,7 @@ export default async function HomePage() {
       }),
     ]);
   } catch (error) {
-    console.error("Database connection fallback on HomePage:", error);
+    console.warn("Database connection fallback on HomePage:", error instanceof Error ? error.message : String(error));
   }
 
   // Resilient fallback testimonials if database is empty or cold-starting

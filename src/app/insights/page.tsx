@@ -47,7 +47,7 @@ export default async function InsightsPage() {
       orderBy: { publishedAt: "desc" },
     });
   } catch (error) {
-    console.error("Database connection fallback on InsightsPage:", error);
+    console.warn("Database connection fallback on InsightsPage:", error instanceof Error ? error.message : String(error));
   }
 
   const finalArticles = articles && articles.length > 0 ? articles : defaultArticles;

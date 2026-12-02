@@ -178,7 +178,7 @@ export default async function WorkPage() {
       orderBy: { order: "asc" },
     });
   } catch (error) {
-    console.error("Database connection fallback on WorkPage:", error);
+    console.warn("Database connection fallback on WorkPage:", error instanceof Error ? error.message : String(error));
   }
 
   const finalCaseStudies = caseStudies && caseStudies.length > 0 ? caseStudies : defaultCaseStudies;

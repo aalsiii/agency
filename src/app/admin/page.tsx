@@ -60,7 +60,7 @@ export default async function AdminDashboardPage() {
       prisma.auditRequest.findMany({ take: 5, orderBy: { createdAt: "desc" } }),
     ]);
   } catch (error) {
-    console.error("Database connection fallback on AdminDashboardPage:", error);
+    console.warn("Database connection fallback on AdminDashboardPage:", error instanceof Error ? error.message : String(error));
   }
 
   return (
